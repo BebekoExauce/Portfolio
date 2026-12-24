@@ -57,7 +57,7 @@ if (modal && closeModal) {
 
             // Si on clique sur View Project ou View Resume,
             // on ne lance PAS cette modal.
-            if (e.target.closest(".preview-btn")) return;
+            if (e.target.closest("a")) return;
 
             modal.style.display = "flex";
 

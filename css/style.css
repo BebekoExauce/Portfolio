@@ -1027,3 +1027,30 @@ opacity:1;
     object-fit: contain;
     object-position: center;
 }
+
+/* Project cover styling: a quiet inset frame for the actual native artwork. */
+.project-card > img {
+    display: block;
+    width: calc(100% - 20px);
+    max-width: calc(100% - 20px);
+    margin: 10px auto 0;
+    padding: 6px !important;
+    box-sizing: border-box;
+    border: 1px solid rgba(15, 23, 42, .10);
+    border-radius: 12px;
+    box-shadow: 0 5px 12px rgba(15, 23, 42, .13);
+}
+.project-card > img.kevine-preview,
+.project-card > img.keycontrol-preview,
+.project-card > img[src*="keke-hair-card"] {
+    border-color: rgba(15, 23, 42, .28);
+}
+@media (max-width: 480px) {
+    .project-card > img {
+        width: calc(100% - 16px);
+        max-width: calc(100% - 16px);
+        margin-top: 8px;
+        padding: 4px !important;
+        border-radius: 10px;
+    }
+}

@@ -989,7 +989,7 @@ opacity:1;
     object-position: center;
     box-sizing: border-box;
     max-width: 100%;
-    padding: 8px;
+    padding: 0;
     background: linear-gradient(90deg, #112844, #154756);
 }
 .project-card:hover img.exatempo-preview {
@@ -1007,12 +1007,23 @@ opacity:1;
 
 /* Real project previews: retain the complete native interface. */
 .project-card img.kevine-preview,
-.project-card img.keycontrol-preview {
+.project-card img.keycontrol-preview,
+.project-card img.card-detail-preview {
     object-fit: contain;
     object-position: center;
     background: #e9edf0;
 }
 .project-card:hover img.kevine-preview,
-.project-card:hover img.keycontrol-preview {
+.project-card:hover img.keycontrol-preview,
+.project-card:hover img.card-detail-preview {
     transform: none;
+}
+
+/* Equal responsive preview canvases; original full images stay in the viewer. */
+.project-card > img {
+    aspect-ratio: 2 / 1;
+    height: auto !important;
+    width: 100%;
+    object-fit: contain;
+    object-position: center;
 }

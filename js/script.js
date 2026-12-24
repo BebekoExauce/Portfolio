@@ -59,16 +59,28 @@ if (modal && closeModal) {
             // on ne lance PAS cette modal.
             if (e.target.closest("a")) return;
 
+            const image = card.querySelector("img");
+            const title = card.querySelector("h3");
+            const description = card.querySelector("p");
+            if (!image || !title || !description) return;
+
+            document.getElementById("modal-title").innerText = title.innerText;
+            document.getElementById("modal-description").innerText = description.innerText;
+            document.getElementById("modal-image").src = image.src;
+            const tags = document.getElementById("modal-tech");
+            tags.replaceChildren(...Array.from(card.querySelectorAll(".tech-stack span"), span => span.cloneNode(true)));
+
+            const setModalLink = (id, selector) => {
+                const target = document.getElementById(id);
+                const source = card.querySelector(selector);
+                const href = source && source.getAttribute("href");
+                if (href && href !== "#") target.setAttribute("href", href);
+                else target.removeAttribute("href");
+                target.hidden = !href || href === "#";
+            };
+            setModalLink("modal-demo", ".demo-btn:not(.preview-btn)");
+            setModalLink("modal-github", ".github-btn");
             modal.style.display = "flex";
-
-            document.getElementById("modal-title").innerText =
-                card.querySelector("h3").innerText;
-
-            document.getElementById("modal-description").innerText =
-                card.querySelector("p").innerText;
-
-            document.getElementById("modal-image").src =
-                card.querySelector("img").src;
 
         });
 

@@ -1054,3 +1054,52 @@ opacity:1;
         border-radius: 10px;
     }
 }
+
+/* Small-screen spacing and reliable controls, without changing cover artwork. */
+.project-info { padding: 22px 10px 24px; }
+.project-card, .about-card, .skill-card, .contact-card { min-width: 0; }
+.contact-card a { overflow-wrap: anywhere; }
+.project-links, .modal-buttons { flex-wrap: wrap; }
+.project-links a, .project-info > a.demo-btn, .modal-buttons a, .buttons a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+.modal-buttons a[hidden] { display: none; }
+:where(a, button, [role="button"]):focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 3px;
+}
+.modal-content {
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+.modal-content img { max-height: 42vh; object-fit: contain; }
+.close-modal, .close-viewer {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    line-height: 1;
+    border-radius: 50%;
+    z-index: 1;
+}
+.close-modal { background: white; right: 12px; top: 10px; }
+.close-viewer { background: #111827; right: 12px; top: 12px; }
+.image-viewer img { max-height: calc(100vh - 110px); max-height: calc(100dvh - 110px); }
+@media (max-width: 768px) {
+    .project-card { padding: 16px; }
+    .project-info { padding: 20px 6px 12px; }
+    .about-card, .skill-card, .contact-card { padding: 24px; }
+    .filter-buttons { gap: 10px; margin: 30px 0; }
+    .filter-btn { min-height: 44px; padding: 11px 20px; }
+    .modal-content { padding: 22px; }
+}
+@media (min-width: 769px) and (max-width: 900px) {
+    .navbar { padding: 20px 6%; }
+    .nav-links { gap: 20px; }
+}

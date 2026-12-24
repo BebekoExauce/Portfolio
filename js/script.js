@@ -42,6 +42,34 @@ buttons.forEach(button => {
 });
 
 
+// Shared overlay controls: escape, keyboard access, and background scroll lock.
+let previousFocus = null;
+let previousOverflow = "";
+const showOverlay = (element, close) => {
+    previousFocus = document.activeElement;
+    previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    element.style.display = "flex";
+    close.focus();
+};
+const hideOverlay = element => {
+    if (element.style.display !== "flex") return;
+    element.style.display = "none";
+    document.body.style.overflow = previousOverflow;
+    if (previousFocus && previousFocus.isConnected) previousFocus.focus();
+};
+const keyboardButton = (element, label) => {
+    element.setAttribute("role", "button");
+    element.setAttribute("tabindex", "0");
+    element.setAttribute("aria-label", label);
+    element.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            element.click();
+        }
+    });
+};
+
 // =========================
 // PROJECT MODAL
 // =========================
@@ -50,6 +78,10 @@ const modal = document.getElementById("projectModal");
 const closeModal = document.querySelector(".close-modal");
 
 if (modal && closeModal) {
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-labelledby", "modal-title");
+    keyboardButton(closeModal, "Close project details");
 
     document.querySelectorAll(".project-card").forEach(card => {
 
@@ -66,7 +98,8 @@ if (modal && closeModal) {
 
             document.getElementById("modal-title").innerText = title.innerText;
             document.getElementById("modal-description").innerText = description.innerText;
-            document.getElementById("modal-image").src = image.src;
+            const fullPreview = card.querySelector(".preview-btn");
+            document.getElementById("modal-image").src = fullPreview?.dataset.image || image.src;
             const tags = document.getElementById("modal-tech");
             tags.replaceChildren(...Array.from(card.querySelectorAll(".tech-stack span"), span => span.cloneNode(true)));
 
@@ -80,7 +113,7 @@ if (modal && closeModal) {
             };
             setModalLink("modal-demo", ".demo-btn:not(.preview-btn)");
             setModalLink("modal-github", ".github-btn");
-            modal.style.display = "flex";
+            showOverlay(modal, closeModal);
 
         });
 
@@ -88,7 +121,7 @@ if (modal && closeModal) {
 
     closeModal.addEventListener("click", () => {
 
-        modal.style.display = "none";
+        hideOverlay(modal);
 
     });
 
@@ -96,7 +129,7 @@ if (modal && closeModal) {
 
         if (e.target === modal) {
 
-            modal.style.display = "none";
+            hideOverlay(modal);
 
         }
 
@@ -112,6 +145,10 @@ if (modal && closeModal) {
 const imageViewer = document.getElementById("imageViewer");
 const viewerImage = document.getElementById("viewerImage");
 const closeViewer = document.querySelector(".close-viewer");
+imageViewer.setAttribute("role", "dialog");
+imageViewer.setAttribute("aria-modal", "true");
+imageViewer.setAttribute("aria-label", "Full project preview");
+keyboardButton(closeViewer, "Close full preview");
 
 document.querySelectorAll(".preview-btn").forEach(button => {
 
@@ -124,7 +161,7 @@ document.querySelectorAll(".preview-btn").forEach(button => {
 
         viewerImage.src = image;
 
-        imageViewer.style.display = "flex";
+        showOverlay(imageViewer, closeViewer);
 
     });
 
@@ -132,7 +169,7 @@ document.querySelectorAll(".preview-btn").forEach(button => {
 
 closeViewer.addEventListener("click", () => {
 
-    imageViewer.style.display = "none";
+    hideOverlay(imageViewer);
 
 });
 
@@ -140,7 +177,7 @@ imageViewer.addEventListener("click", (e) => {
 
     if (e.target === imageViewer) {
 
-        imageViewer.style.display = "none";
+        hideOverlay(imageViewer);
 
     }
 
@@ -152,6 +189,9 @@ MOBILE MENU
 const menuToggle = document.getElementById("menu-toggle");
 
 const navLinks = document.getElementById("nav-links");
+keyboardButton(menuToggle, "Toggle navigation");
+menuToggle.setAttribute("aria-controls", "nav-links");
+menuToggle.setAttribute("aria-expanded", "false");
 
 menuToggle.addEventListener("click",()=>{
 
@@ -160,10 +200,12 @@ navLinks.classList.toggle("active");
 if(navLinks.classList.contains("active")){
 
 menuToggle.innerHTML="✕";
+menuToggle.setAttribute("aria-expanded", "true");
 
 }else{
 
 menuToggle.innerHTML="☰";
+menuToggle.setAttribute("aria-expanded", "false");
 
 }
 
@@ -176,7 +218,20 @@ link.addEventListener("click",()=>{
 navLinks.classList.remove("active");
 
 menuToggle.innerHTML="☰";
+menuToggle.setAttribute("aria-expanded", "false");
 
 });
 
+});
+
+window.addEventListener("keydown", e => {
+    if (e.key !== "Escape") return;
+    if (imageViewer.style.display === "flex") hideOverlay(imageViewer);
+    else if (modal.style.display === "flex") hideOverlay(modal);
+    else if (navLinks.classList.contains("active")) {
+        navLinks.classList.remove("active");
+        menuToggle.innerHTML = "☰";
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.focus();
+    }
 });

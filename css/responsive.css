@@ -154,7 +154,9 @@ flex-direction:column-reverse;
 
 text-align:center;
 
-padding:160px 25px 80px;
+padding:48px 25px 64px;
+
+gap:28px;
 
 }
 
@@ -257,7 +259,7 @@ font-size:26px;
 
 .hero{
 
-padding-top:150px;
+padding-top:36px;
 
 }
 

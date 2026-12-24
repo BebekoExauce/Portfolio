@@ -982,3 +982,22 @@ opacity:1;
 }
 
 }
+
+/* Keep the ExaTempo interface readable at every card width. */
+.project-card img.exatempo-preview {
+    object-fit: contain;
+    object-position: center;
+    background: linear-gradient(90deg, #112844, #154756);
+}
+.project-card:hover img.exatempo-preview {
+    transform: none;
+}
+
+.project-card img.portfolio-preview {
+    object-fit: contain;
+    object-position: center;
+    background: #fff;
+}
+.project-card:hover img.portfolio-preview {
+    transform: none;
+}

@@ -987,6 +987,9 @@ opacity:1;
 .project-card img.exatempo-preview {
     object-fit: contain;
     object-position: center;
+    box-sizing: border-box;
+    max-width: 100%;
+    padding: 8px;
     background: linear-gradient(90deg, #112844, #154756);
 }
 .project-card:hover img.exatempo-preview {
@@ -999,5 +1002,17 @@ opacity:1;
     background: #fff;
 }
 .project-card:hover img.portfolio-preview {
+    transform: none;
+}
+
+/* Real project previews: retain the complete native interface. */
+.project-card img.kevine-preview,
+.project-card img.keycontrol-preview {
+    object-fit: contain;
+    object-position: center;
+    background: #e9edf0;
+}
+.project-card:hover img.kevine-preview,
+.project-card:hover img.keycontrol-preview {
     transform: none;
 }

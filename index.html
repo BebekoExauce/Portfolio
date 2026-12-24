@@ -10,8 +10,8 @@
 
     <title>BEBEKO WAMBANGI EXAUCE | AI Portfolio</title>
 
-    <link rel="stylesheet" href="css/style.css?v=20261224-qa6">
-    <link rel="stylesheet" href="css/responsive.css?v=20261224-qa6">
+    <link rel="stylesheet" href="css/style.css?v=20261224-designA7">
+    <link rel="stylesheet" href="css/responsive.css?v=20261224-designA7">
 
     <!-- Google Font -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -35,10 +35,10 @@
 <ul class="nav-links" id="nav-links">
 
 <li><a href="#home">Home</a></li>
-<li><a href="#about">About</a></li>
 <li><a href="#projects">Projects</a></li>
+<li><a href="#about">About</a></li>
 <li><a href="#skills">Skills</a></li>
-<li><a href="#contact">Contact</a></li>
+<li><a class="nav-cta" href="#contact">Get in Touch</a></li>
 
 </ul>
 
@@ -52,6 +52,8 @@
 <section class="hero" id="home">
 
 <div class="hero-text">
+
+<div class="hero-eyebrow"><span aria-hidden="true"></span>Professional Portfolio</div>
 
 <h1>BEBEKO WAMBANGI EXAUCE</h1>
 
@@ -69,17 +71,9 @@ that solve real-world problems.
 
 <div class="buttons">
 
-<a href="#" class="demo-btn preview-btn" data-image="images/resume1.png">
+<a href="#projects" class="btn-primary">Explore Projects <span aria-hidden="true">→</span></a>
 
-    View Resume
-
-</a>
-
-<a href="#projects" class="btn-secondary">
-
-View Projects
-
-</a>
+<a href="#" class="demo-btn preview-btn" data-image="images/resume1.png">View Resume</a>
 
 </div>
 
@@ -92,6 +86,291 @@ View Projects
 </div>
 
 </section>
+
+
+
+
+
+
+<!--================ PROJECTS =================-->
+
+<section class="projects" id="projects">
+
+    <div class="section-title">
+
+        <div class="section-eyebrow">Selected Work</div>
+        <h2>Explore my projects</h2>
+
+        <p>7 projects across AI, web, design, and marketing.</p>
+
+    </div>
+
+    <!-- FILTER BUTTONS -->
+
+    <div class="filter-buttons">
+
+        <button class="filter-btn active" data-filter="all">All</button>
+
+        <button class="filter-btn" data-filter="ai">AI</button>
+
+        <button class="filter-btn" data-filter="web">Web</button>
+
+        <button class="filter-btn" data-filter="design">Design</button>
+
+        <button class="filter-btn" data-filter="marketing">Marketing</button>
+
+    </div>
+
+    <div class="projects-grid">
+
+        <!-- AI -->
+
+       <div class="project-card ai">
+
+    <img class="kevine-preview" src="images/kevine-card.jpg" alt="Excerpt from the actual Kevine assistant dashboard" style="background:#242427">
+
+    <div class="project-info">
+
+        <div class="project-eyebrow">AI · In Development</div>
+        <h3>Kevine</h3>
+
+        <p>
+            A desktop AI workspace prototype under development. It brings together a local model interface, agents, tools, voice settings, and a plugin workspace in one dashboard.
+        </p>
+
+        <div class="tech-stack">
+
+            <span>Desktop AI</span>
+            <span>Agents</span>
+            <span>Prototype</span>
+
+        </div>
+
+        <div class="project-links">
+
+            <a href="#" class="demo-btn preview-btn"
+               data-image="images/kevine.jpg">
+
+                View Project
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+<div class="project-card ai">
+
+    <img class="keycontrol-preview" src="images/keycontrol-card.jpg?v=20261224-medium2" alt="Excerpt from the actual KeyControl local command menu" style="background:#231e2a">
+
+    <div class="project-info">
+
+        <div class="project-eyebrow">AI · In Development</div>
+        <h3>KeyControl</h3>
+
+        <p>
+            A local desktop control bridge under development, designed to connect assistants with computer interaction tools. The native menu shows the available local commands and pilot controls.
+        </p>
+
+        <div class="tech-stack">
+
+            <span>Local Control</span>
+            <span>Desktop Tools</span>
+            <span>Prototype</span>
+
+        </div>
+
+        <div class="project-links">
+
+            <a href="#" class="demo-btn preview-btn"
+               data-image="images/keycontrol.jpg">
+
+                View Project
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+        <!-- WEB -->
+<div class="project-card web">
+    <img class="exatempo-preview" src="images/exatempo.jpg?v=20261224-clean2" alt="ExaTempo — study, practice and test" style="object-fit:contain;object-position:center;transform:none;box-sizing:border-box;padding:0;background:linear-gradient(90deg,#112844,#154756)">
+    <div class="project-info">
+        <div class="project-eyebrow">Web · Live Demo</div>
+        <h3>ExaTempo</h3>
+        <p>A web-based study tool that helps students organize their study sessions, add course documents, practice through exercises, and prepare for tests at their own pace. The public version starts with a blank workspace.</p>
+        <div class="tech-stack">
+            <span>EdTech</span>
+            <span>Web App</span>
+            <span>Study Tools</span>
+        </div>
+        <div class="project-links">
+            <a href="https://exatempo.fernymap16.chatgpt.site/" class="demo-btn" target="_blank" rel="noopener noreferrer">Live Demo</a>
+        </div>
+    </div>
+</div>
+
+<div class="project-card web">
+
+    <img class="portfolio-preview" src="images/portfolio.png?v=20261224-hero2" alt="Portfolio website">
+
+    <div class="project-info">
+
+        <div class="project-eyebrow">Web · Live Demo</div>
+        <h3>My Own Portfolio Website</h3>
+
+        <p>
+
+            A modern, responsive portfolio designed to showcase
+            my skills in AI, web development, and digital design.
+
+        </p>
+
+        <div class="tech-stack">
+
+            <span>HTML</span>
+
+            <span>CSS</span>
+
+            <span>JavaScript</span>
+
+        </div>
+
+        <div class="project-links">
+
+            <a href="https://bebekoexauce.github.io/Portfolio/" class="demo-btn" target="_blank" rel="noopener noreferrer">
+
+                Live Demo
+
+            </a>
+
+            <a href="https://github.com/BebekoExauce/Portfolio"
+               target="_blank" rel="noopener noreferrer"
+               class="github-btn">
+
+                GitHub
+
+            </a>
+
+        </div>
+
+    </div>
+</div>
+
+        <!-- DESIGN -->
+
+        <div class="project-card design">
+
+    <img class="card-detail-preview" src="images/keke-hair-card.jpg" alt="Keke Hair branding: logo and portrait detail" style="background:#090704">
+
+    <div class="project-info">
+
+        <div class="project-eyebrow">Design · Branding</div>
+        <h3>Keke Hair Branding</h3>
+
+        <p>
+            A complete branding project that includes logo design,
+            promotional posters, and social media visuals
+            created using Canva.
+        </p>
+
+        <div class="tech-stack">
+
+            <span>Canva</span>
+            <span>Branding</span>
+            <span>Graphic Design</span>
+            <span>AI</span>
+
+        </div>
+
+    <a href="#"
+   class="demo-btn preview-btn"
+   data-image="images/keke-hair.PNG">
+
+    View Project
+
+</a>
+
+    </div>
+
+</div>
+
+<div class="project-card design">
+
+    <img class="card-detail-preview" src="images/resume-card.png" alt="Professional resume: header and profile detail" style="background:#fff">
+
+    <div class="project-info">
+
+        <div class="project-eyebrow">Design · Resume</div>
+        <h3>Professional Resume Design</h3>
+
+        <p>
+            My current professional resume presents my education, experience, and technical skills.
+        </p>
+
+        <div class="tech-stack">
+
+            <span>Canva</span>
+            <span>Resume</span>
+            <span>Design</span>
+
+        </div>
+
+        <div class="project-links">
+
+           <a href="#" class="demo-btn preview-btn" data-image="images/resume.png">
+
+    View Resume
+
+</a>
+
+        </div>
+
+    </div>
+
+</div>
+
+        <!-- MARKETING -->
+
+<div class="project-card marketing">
+
+    <img class="card-detail-preview" src="images/meta-ads-card.jpg" alt="Meta Ads campaign: audience and ad preview detail" style="background:#f1f3f5">
+
+    <div class="project-info">
+
+        <div class="project-eyebrow">Marketing · Meta Ads</div>
+        <h3>Meta Ads Campaign</h3>
+
+        <p>
+            Planning and managing an advertising campaign on Facebook and
+            Instagram to increase visibility, engagement, and audience reach.
+        </p>
+
+        <div class="tech-stack">
+
+            <span>Meta Ads</span>
+            <span>Facebook</span>
+            <span>Instagram</span>
+
+        </div>
+
+        <div class="project-links">
+
+           <a href="#" class="demo-btn preview-btn" data-image="images/meta-ads.png">
+                View Project
+            </a>
+        </div>
+
+    </div>
+
+</div>
+    </div>
+</section>
+
 <!--================ ABOUT =================-->
 
 <section class="about" id="about">
@@ -158,6 +437,7 @@ View Projects
     </div>
 
 </section>
+
 <!--================ SKILLS =================-->
 
 <section class="skills" id="skills">
@@ -251,6 +531,7 @@ View Projects
     </div>
 
 </section>
+
 <!--================ CONTACT =================-->
 
 <section class="contact" id="contact">
@@ -315,276 +596,6 @@ View Projects
 
     </div>
 
-</section>
-<!--================ PROJECTS =================-->
-
-<section class="projects" id="projects">
-
-    <div class="section-title">
-
-        <h2>Featured Projects</h2>
-
-        <p>Explore my work by category.</p>
-
-    </div>
-
-    <!-- FILTER BUTTONS -->
-
-    <div class="filter-buttons">
-
-        <button class="filter-btn active" data-filter="all">All</button>
-
-        <button class="filter-btn" data-filter="ai">AI</button>
-
-        <button class="filter-btn" data-filter="web">Web</button>
-
-        <button class="filter-btn" data-filter="design">Design</button>
-
-        <button class="filter-btn" data-filter="marketing">Marketing</button>
-
-    </div>
-
-    <div class="projects-grid">
-
-        <!-- AI -->
-
-       <div class="project-card ai">
-
-    <img class="kevine-preview" src="images/kevine-card.jpg" alt="Excerpt from the actual Kevine assistant dashboard" style="background:#242427">
-
-    <div class="project-info">
-
-        <h3>Kevine</h3>
-
-        <p>
-            A desktop AI workspace prototype under development. It brings together a local model interface, agents, tools, voice settings, and a plugin workspace in one dashboard.
-        </p>
-
-        <div class="tech-stack">
-
-            <span>Desktop AI</span>
-            <span>Agents</span>
-            <span>Prototype</span>
-
-        </div>
-
-        <div class="project-links">
-
-            <a href="#" class="demo-btn preview-btn"
-               data-image="images/kevine.jpg">
-
-                View Project
-
-            </a>
-
-        </div>
-
-    </div>
-
-</div>
-<div class="project-card ai">
-
-    <img class="keycontrol-preview" src="images/keycontrol-card.jpg?v=20261224-medium2" alt="Excerpt from the actual KeyControl local command menu" style="background:#231e2a">
-
-    <div class="project-info">
-
-        <h3>KeyControl</h3>
-
-        <p>
-            A local desktop control bridge under development, designed to connect assistants with computer interaction tools. The native menu shows the available local commands and pilot controls.
-        </p>
-
-        <div class="tech-stack">
-
-            <span>Local Control</span>
-            <span>Desktop Tools</span>
-            <span>Prototype</span>
-
-        </div>
-
-        <div class="project-links">
-
-            <a href="#" class="demo-btn preview-btn"
-               data-image="images/keycontrol.jpg">
-
-                View Project
-
-            </a>
-
-        </div>
-
-    </div>
-
-</div>
-
-        <!-- WEB -->
-<div class="project-card web">
-
-    <img class="portfolio-preview" src="images/portfolio.png?v=20261224-hero2" alt="Portfolio website">
-
-    <div class="project-info">
-
-        <h3>My Own Portfolio Website</h3>
-
-        <p>
-
-            A modern, responsive portfolio designed to showcase
-            my skills in AI, web development, and digital design.
-
-        </p>
-
-        <div class="tech-stack">
-
-            <span>HTML</span>
-
-            <span>CSS</span>
-
-            <span>JavaScript</span>
-
-        </div>
-
-        <div class="project-links">
-
-            <a href="https://bebekoexauce.github.io/Portfolio/" class="demo-btn" target="_blank" rel="noopener noreferrer">
-
-                Live Demo
-
-            </a>
-
-            <a href="https://github.com/BebekoExauce/Portfolio"
-               target="_blank" rel="noopener noreferrer"
-               class="github-btn">
-
-                GitHub
-
-            </a>
-
-        </div>
-
-    </div>
-</div>
-
-<div class="project-card web">
-    <img class="exatempo-preview" src="images/exatempo.jpg?v=20261224-clean2" alt="ExaTempo — study, practice and test" style="object-fit:contain;object-position:center;transform:none;box-sizing:border-box;padding:0;background:linear-gradient(90deg,#112844,#154756)">
-    <div class="project-info">
-        <h3>ExaTempo</h3>
-        <p>A web-based study tool that helps students organize their study sessions, add course documents, practice through exercises, and prepare for tests at their own pace. The public version starts with a blank workspace.</p>
-        <div class="tech-stack">
-            <span>EdTech</span>
-            <span>Web App</span>
-            <span>Study Tools</span>
-        </div>
-        <div class="project-links">
-            <a href="https://exatempo.fernymap16.chatgpt.site/" class="demo-btn" target="_blank" rel="noopener noreferrer">Live Demo</a>
-        </div>
-    </div>
-</div>
-
-        <!-- DESIGN -->
-
-        <div class="project-card design">
-
-    <img class="card-detail-preview" src="images/keke-hair-card.jpg" alt="Keke Hair branding: logo and portrait detail" style="background:#090704">
-
-    <div class="project-info">
-
-        <h3>Keke Hair Branding</h3>
-
-        <p>
-            A complete branding project that includes logo design,
-            promotional posters, and social media visuals
-            created using Canva.
-        </p>
-
-        <div class="tech-stack">
-
-            <span>Canva</span>
-            <span>Branding</span>
-            <span>Graphic Design</span>
-            <span>AI</span>
-
-        </div>
-
-    <a href="#"
-   class="demo-btn preview-btn"
-   data-image="images/keke-hair.PNG">
-
-    View Project
-
-</a>
-
-    </div>
-
-</div>
-
-<div class="project-card design">
-
-    <img class="card-detail-preview" src="images/resume-card.png" alt="Professional resume: header and profile detail" style="background:#fff">
-
-    <div class="project-info">
-
-        <h3>Professional Resume Design</h3>
-
-        <p>
-            My current professional resume presents my education, experience, and technical skills.
-        </p>
-
-        <div class="tech-stack">
-
-            <span>Canva</span>
-            <span>Resume</span>
-            <span>Design</span>
-
-        </div>
-
-        <div class="project-links">
-
-           <a href="#" class="demo-btn preview-btn" data-image="images/resume.png">
-
-    View Resume
-
-</a>
-
-        </div>
-
-    </div>
-
-</div>
-
-        <!-- MARKETING -->
-
-<div class="project-card marketing">
-
-    <img class="card-detail-preview" src="images/meta-ads-card.jpg" alt="Meta Ads campaign: audience and ad preview detail" style="background:#f1f3f5">
-
-    <div class="project-info">
-
-        <h3>Meta Ads Campaign</h3>
-
-        <p>
-            Planning and managing an advertising campaign on Facebook and
-            Instagram to increase visibility, engagement, and audience reach.
-        </p>
-
-        <div class="tech-stack">
-
-            <span>Meta Ads</span>
-            <span>Facebook</span>
-            <span>Instagram</span>
-
-        </div>
-
-        <div class="project-links">
-
-           <a href="#" class="demo-btn preview-btn" data-image="images/meta-ads.png">
-                View Project
-            </a>
-        </div>
-
-    </div>
-
-</div>
-    </div>
 </section>
 
 </main>
